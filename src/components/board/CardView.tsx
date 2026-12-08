@@ -1,3 +1,4 @@
+import { getCardImageUrl } from '../../utils/cardImageUrl';
 import { formatRequiredEnergyColors } from '../../data/cardEnergyRules.js';
 import { useCardCatalog } from '../../hooks/useCardCatalog';
 import React, { useState, useRef, useEffect } from 'react';
@@ -348,7 +349,7 @@ export const CardView: React.FC<CardViewProps> = ({
           {hasValidImage ? (
             <>
               <img
-                src={card.imageUrl}
+                src={getCardImageUrl(card.imageUrl)}
                 alt={card.name}
                 onError={() => setImgError(true)}
                 className="absolute inset-0 w-full h-full object-cover pointer-events-none"

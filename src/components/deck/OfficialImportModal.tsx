@@ -1,3 +1,4 @@
+import { getCardImageUrl } from '../../utils/cardImageUrl';
 import React, { useState, useEffect, useRef } from 'react';
 import {
   Globe,
@@ -369,7 +370,7 @@ export const OfficialImportModal: React.FC<OfficialImportModalProps> = ({
                       >
                         {item.card.imageUrl ? (
                           <img
-                            src={item.card.imageUrl}
+                            src={getCardImageUrl(item.card.imageUrl)}
                             alt={item.card.name}
                             className="w-8 h-11 object-cover rounded shadow shrink-0"
                             loading="lazy"

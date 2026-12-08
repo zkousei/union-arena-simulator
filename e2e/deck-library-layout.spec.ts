@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './fixtures';
 
 for (const width of [1280, 390]) {
   test(`keeps the library geometry stable with and without cards at ${width}px`, async ({ page }) => {

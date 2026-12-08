@@ -1,3 +1,4 @@
+import { getCardImageUrl } from '../../utils/cardImageUrl';
 import { formatRequiredEnergyColors } from '../../data/cardEnergyRules.js';
 import { useCardCatalog } from '../../hooks/useCardCatalog';
 import React, { useState, useEffect, useCallback } from 'react';
@@ -166,7 +167,7 @@ export const RevealedCardModal: React.FC<RevealedCardModalProps> = ({
                   title="クリックでさらに拡大表示"
                 >
                   <img
-                    src={card.imageUrl}
+                    src={getCardImageUrl(card.imageUrl)}
                     alt={card.name}
                     onError={() => setImgError(true)}
                     className="w-full h-auto object-contain max-h-[320px] rounded-xl transition-transform group-hover:scale-105"
@@ -349,7 +350,7 @@ export const RevealedCardModal: React.FC<RevealedCardModalProps> = ({
         title="クリックで拡大を閉じる"
       >
         <img
-          src={card.imageUrl}
+          src={getCardImageUrl(card.imageUrl)}
           alt={card.name}
           className="max-w-full max-h-[92vh] object-contain rounded-2xl shadow-2xl border-2 border-indigo-400/80 animate-in zoom-in-95 duration-150"
         />
