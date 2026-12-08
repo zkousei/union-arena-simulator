@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, mockCardImages } from './fixtures';
 
 test('connects two browsers, synchronizes a guest action, and hides the guest hand from the host', async ({
   browser,
@@ -6,8 +6,11 @@ test('connects two browsers, synchronizes a guest action, and hides the guest ha
   test.setTimeout(60_000);
 
   const hostContext = await browser.newContext();
+  await mockCardImages(hostContext);
   const guestContext = await browser.newContext();
+  await mockCardImages(guestContext);
   const spectatorContext = await browser.newContext();
+  await mockCardImages(spectatorContext);
   const hostPage = await hostContext.newPage();
   const guestPage = await guestContext.newPage();
   const spectatorPage = await spectatorContext.newPage();
@@ -85,7 +88,9 @@ test('switches an active host to a guest from the top menu', async ({ browser })
   test.setTimeout(60_000);
 
   const firstContext = await browser.newContext();
+  await mockCardImages(firstContext);
   const secondContext = await browser.newContext();
+  await mockCardImages(secondContext);
   const firstPage = await firstContext.newPage();
   const secondPage = await secondContext.newPage();
 

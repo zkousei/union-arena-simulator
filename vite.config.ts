@@ -1,10 +1,19 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import path from 'path';
+import cardImageHandler from './api/card-image';
 
 // https://vitejs.dev/config/
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), {
+    name: 'card-image-api',
+    configureServer(server) {
+      server.middlewares.use((req, res, next) => {
+        if (req.url?.split('?')[0] !== '/api/card-image') return next();
+        void cardImageHandler(req, res).catch(next);
+      });
+    },
+  }],
   build: { assetsInlineLimit: (filename) => filename.endsWith('.json') ? false : undefined },
   resolve: {
     alias: {

@@ -1,3 +1,4 @@
+import { getCardImageUrl } from '../../utils/cardImageUrl';
 import { useCardCatalog } from '../../hooks/useCardCatalog';
 import React, { useState } from 'react';
 import { Card } from '../../types/card';
@@ -33,7 +34,7 @@ export const HoverCardPreview: React.FC<HoverCardPreviewProps> = ({
       {hasValidImage ? (
         <div className="relative rounded-xl overflow-hidden border border-slate-700 bg-black mb-2 shadow">
           <img
-            src={card.imageUrl}
+            src={getCardImageUrl(card.imageUrl)}
             alt={card.name}
             onError={() => setImgError(true)}
             className="w-full h-auto object-contain max-h-[220px] rounded-xl"

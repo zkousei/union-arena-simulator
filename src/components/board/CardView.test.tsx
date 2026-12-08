@@ -25,6 +25,12 @@ const dummyCard: Card = {
 };
 
 describe('CardView', () => {
+  it('uses the image API for official artwork without changing card data', () => {
+    const card = { ...dummyCard, imageUrl: 'https://www.unionarena-tcg.com/jp/images/cardlist/card/UA01BT_CGH-1-001.png?v9' };
+    const { container } = render(<CardView card={card} />);
+    expect(container.querySelector('img')?.getAttribute('src')).toBe('/api/card-image?file=UA01BT_CGH-1-001.png&v=9');
+    expect(card.imageUrl).toContain('https://www.unionarena-tcg.com/');
+  });
   it('drags an owned face-down card without revealing its face', () => {
     const card = { ...dummyCard, isFaceDown: true };
     const location = { playerId: 'player-1', zone: 'frontLine' as const, slotIndex: 0 as const };

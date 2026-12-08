@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './fixtures';
 
 const setPresetDeck = async (page: import('@playwright/test').Page, playerName: string) => {
   await page.getByRole('button', { name: 'デッキ選択・セット' }).click();

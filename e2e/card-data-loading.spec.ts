@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './fixtures';
 import { readFileSync } from 'node:fs';
 const madokaRecipe = JSON.parse(readFileSync(new URL('../src/services/__tests__/fixtures/tcg-plus-madoka-recipe.json', import.meta.url), 'utf8'));
 const cardShardCount = JSON.parse(readFileSync(new URL('../src/data/generated/index.json', import.meta.url), 'utf8')).shards.length;

@@ -1,3 +1,4 @@
+import { getCardImageUrl } from '../../utils/cardImageUrl';
 import React from 'react';
 import { Card } from '../../types/card';
 import { ShieldAlert, Zap, Trash2, Hand, ArrowUp, ArrowDown, RefreshCw, Eye, X } from 'lucide-react';
@@ -123,7 +124,7 @@ export const LifeSelectModal: React.FC<LifeSelectModalProps> = ({
                         <div className="w-full flex flex-col items-center gap-1">
                           {card.imageUrl ? (
                             <img
-                              src={card.imageUrl}
+                              src={getCardImageUrl(card.imageUrl)}
                               alt={card.name}
                               className="w-16 h-22 object-contain rounded border border-slate-700 shadow"
                             />
