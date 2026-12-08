@@ -48,7 +48,7 @@ export function validateOfficialCardDetail(html, code, parsed) {
   const energy = section('generatedEnergyData');
   if (energy === undefined) fail('generated energy');
   const energyIcons = energy.match(/<img\b[^>]*>/g) || [];
-  if (energyIcons.some(icon => !/^[紫緑赤青黄]+[+＋]?$/.test(attribute(icon, 'alt') || '')) || (!energyIcons.length && !['', '-'].includes(plain(energy)))) fail('energy icon');
+  if (energyIcons.some(icon => !/^(?:[紫緑赤青黄]+[+＋]?|[+＋])$/.test(attribute(icon, 'alt') || '')) || (!energyIcons.length && !['', '-'].includes(plain(energy)))) fail('energy icon');
   for (const field of ['attributeData', 'effectData', 'triggerData']) if (section(field) === undefined) fail(field);
   const triggerHtml = section('triggerData');
   const triggerIcon = triggerHtml.match(/<img\b[^>]*>/)?.[0];

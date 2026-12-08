@@ -10,6 +10,45 @@ const html = fs.readFileSync(new URL('../src/services/__tests__/fixtures/officia
 const code = 'UA18BT/NIK-1-071';
 const master = () => parseCardFromDetailHtml(html, code);
 describe('official data quality gates', () => {
+  it.each([
+    ['UA58BT/DGM-1-009', 'DGM-1-009'],
+    ['UA58BT/DGM-1-010', 'DGM-1-010'],
+    ['EX18BT/MGS-2-015', 'MGS-2-015'],
+    ['EX18BT/MGS-2-043', 'MGS-2-043'],
+    ['EX17BT/REZ-2-011', 'REZ-2-011'],
+  ])('publishes the reviewed normal printing text for every variant of %s', (sourceCode, number) => {
+    const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'union-normal-text-'));
+    try {
+      const output = path.join(directory, 'cards.json');
+      const source = { ...master(), code: sourceCode, baseCode: sourceCode, effectText: '通常版の効果' };
+      const promo = { ...source, code: `UAPR/${number}`, baseCode: `UAPR/${number}`, effectText: 'プロモ版の効果' };
+      const parallel = { ...promo, code: `${promo.code}_p1`, isParallel: true };
+      const previous = [promo];
+      const candidates = [parallel, promo, source, master()];
+      fs.writeFileSync(output, JSON.stringify(previous));
+      const report = publishCardData(output, candidates, previous);
+      expect(report).toMatchObject({ added: 3, updated: 1, pendingPrintingReviews: [] });
+      const saved = JSON.parse(fs.readFileSync(output, 'utf8'));
+      expect(saved).toEqual([{ ...parallel, effectText: source.effectText }, { ...promo, effectText: source.effectText }, source, master()]);
+      expect(candidates[0].effectText).toBe('プロモ版の効果');
+      // Re-fetching a promo must keep the selected text on subsequent syncs.
+      publishCardData(output, candidates, saved);
+      expect(JSON.parse(fs.readFileSync(output, 'utf8'))).toEqual(saved);
+      expect(() => publishCardData(output, [{ ...promo, bp: source.bp + 1000 }, source], [], { dryRun: true })).toThrow(/printing/i);
+      expect(() => publishCardData(output, [promo], [], { dryRun: true })).toThrow(/normal printing/i);
+      expect(() => publishCardData(output, [promo, { ...source, isUnrevealed: true }], [], { dryRun: true })).toThrow(/normal printing/i);
+    } finally { fs.rmSync(directory, { recursive: true, force: true }); }
+  });
+  it('validates the official plus-only generated energy as zero base energy with an effect increase', () => {
+    const source = fs.readFileSync(new URL('../src/services/__tests__/fixtures/official-umamusume-energy-plus.html', import.meta.url), 'utf8');
+    const code = 'UA59BT/UPD-1-081';
+    const card = parseCardFromDetailHtml(source, code);
+    expect(card).toMatchObject({ genEnergy: 0, hasGenEnergyPlus: true });
+    expect(() => validateOfficialCardDetail(source, code, card)).not.toThrow();
+    expect(() => validateOfficialCardDetail(source, code, { ...card, genEnergy: 1 })).toThrow(/parsed genEnergy/);
+    expect(() => validateOfficialCardDetail(source, code, { ...card, hasGenEnergyPlus: false })).toThrow(/parsed hasGenEnergyPlus/);
+    expect(() => validateOfficialCardDetail(source.replace('alt="+"', 'alt="unknown+"'), code)).toThrow(/energy icon/);
+  });
   it('validates real published details before parsing defaults can conceal missing fields', () => {
     expect(() => validateOfficialCardDetail(html, code)).not.toThrow();
     expect(() => validateOfficialCardDataset([master()])).not.toThrow();
